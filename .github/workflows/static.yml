@@ -1,4 +1,4 @@
-name: Deploy Angular Admin to GitHub Pages
+name: Deploy Flutter Web User App to GitHub Pages
 
 on:
   push:
@@ -19,28 +19,27 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: Frontend/Angular_Admin
+        working-directory: Frontend/Flutter_App
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
         with:
-          node-version: "22"
-          cache: "npm"
-          cache-dependency-path: Frontend/Angular_Admin/package-lock.json
+          channel: "stable"
+          cache: true
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Install Flutter dependencies
+        run: flutter pub get
 
-      - name: Build Angular Admin (GitHub Pages)
-        run: npx ng build --configuration production --base-href /MedBot-AI/
+      - name: Build Flutter Web (GitHub Pages)
+        run: flutter build web --release --base-href /MedBot-AI/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: Frontend/Angular_Admin/dist/angular_admin/browser
+          path: Frontend/Flutter_App/build/web
 
   deploy:
     environment:
