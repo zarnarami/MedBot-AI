@@ -1,0 +1,12 @@
+dart pub global activate flutterfire_cli
+flutterfire configure --project=medbot-ai-39368
+
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
+
+// ...
+
+await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+);
+

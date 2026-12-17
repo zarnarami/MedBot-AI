@@ -1,0 +1,40 @@
+# Secrets & Credentials
+.env
+.env.*
+!.env.example
+secrets/
+*firebase-adminsdk*.json
+*.jks
+*.keystore
+key.properties
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+
+# Flutter / Dart / Android / iOS
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+**/build/
+**/*.apk
+**/*.aab
+**/*.ipa
+.gradle/
+**/local.properties
+
+# IDE / OS
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

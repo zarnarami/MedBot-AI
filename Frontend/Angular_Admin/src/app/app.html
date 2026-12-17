@@ -1,0 +1,89 @@
+<div class="app-shell">
+  @if (!isLoggedIn()) {
+    <div class="login-wrapper">
+      <div class="card login-card">
+        <h1>MedBot-AI Admin</h1>
+        <p class="muted">Sign in with your Firebase Admin ID Token</p>
+
+        @if (backendHealth(); as h) {
+          <div class="status-pill ok">
+            Backend Connected • Firebase: {{ h.firebase_configured ? 'Ready' : 'Setup Required' }} • AI: {{ h.ai_configured ? 'Ready' : 'Key Required' }}
+          </div>
+        } @else if (backendError()) {
+          <div class="status-pill err">{{ backendError() }}</div>
+        }
+
+        <label for="token">Firebase Admin ID Token</label>
+        <input
+          id="token"
+          type="password"
+          [(ngModel)]="firebaseToken"
+          placeholder="Paste Firebase Bearer token"
+        />
+
+        @if (loginError()) {
+          <p class="error-text">{{ loginError() }}</p>
+        }
+
+        <button class="btn-primary" (click)="login()">Admin Login</button>
+      </div>
+    </div>
+  } @else {
+    <aside class="sidebar">
+      <div class="brand">MedBot-AI Admin</div>
+      <nav>
+        @for (m of modules; track m.id) {
+          <button
+            class="nav-item"
+            [class.active]="activeModule() === m.id"
+            (click)="activeModule.set(m.id)"
+          >
+            {{ m.label }}
+          </button>
+        }
+      </nav>
+      <button class="btn-logout" (click)="logout()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <input
+          type="search"
+          [(ngModel)]="searchQuery"
+          placeholder="Search users, doctors, appointments..."
+        />
+        <button class="btn-outline" (click)="checkBackend()">Refresh Status</button>
+      </header>
+
+      <section class="content-area">
+        @if (loading()) {
+          <div class="card">Loading backend status...</div>
+        }
+
+        @if (backendHealth(); as h) {
+          <div class="stats-grid">
+            <div class="card stat-card">
+              <div class="stat-label">Backend API</div>
+              <div class="stat-value">{{ h.status | uppercase }}</div>
+            </div>
+            <div class="card stat-card">
+              <div class="stat-label">Firebase</div>
+              <div class="stat-value">{{ h.firebase_configured ? 'Connected' : 'Setup Required' }}</div>
+            </div>
+            <div class="card stat-card">
+              <div class="stat-label">Gemini AI</div>
+              <div class="stat-value">{{ h.ai_configured ? 'Connected' : 'Key Required' }}</div>
+            </div>
+          </div>
+        }
+
+        <div class="card module-card">
+          <h2>{{ activeModule() | titlecase }}</h2>
+          <p class="muted">
+            Connected to FastAPI at <code>http://127.0.0.1:8000</code>. Configure Firebase credentials and Gemini API key in <code>Backend/.env</code> to load live Firestore records.
+          </p>
+        </div>
+      </section>
+    </main>
+  }
+</div>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "922974125314",
+    "project_id": "medbot-ai-39368",
+    "storage_bucket": "medbot-ai-39368.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:922974125314:android:d6dc330f00b025da1dd61b",
+        "android_client_info": {
+          "package_name": "com.medbot.ai.medbot_ai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAX6Wc_6gSv7P1ajCl9hNrJdaLlcyZ3QCM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
